@@ -1,8 +1,18 @@
 # CIFAR-10 Image Classification
 
+**Live demo:** <https://ataturhan21.github.io/Cifar10-Image-Classification/> (a recorded run with its output)
+
 A TensorFlow/Keras notebook for the Kaggle CIFAR-10 competition. It loads archived images, trains a convolutional classifier, and generates predictions aligned with the sample submission.
 
-**[Open the notebook](cifar10-image-classification.ipynb)** · **[Dependencies](requirements.txt)**
+**[Open the notebook](cifar10-image-classification.ipynb)** · **[What is proven](docs/what-is-proven.md)** · **[Dependencies](requirements.txt)**
+
+## Start with 1 command
+
+```bash
+./start.sh
+```
+
+It needs [uv](https://docs.astral.sh/uv/getting-started/installation/), and no Kaggle account, dataset or TensorFlow. It draws 40 small images and runs the notebook's own loading and submission code on them, to show that every row of `submission.csv` matches its image. A simple stand-in replaces the neural network, so it does not measure accuracy. On Windows, run it in Git Bash or WSL.
 
 ## Model and workflow
 
@@ -13,17 +23,9 @@ A TensorFlow/Keras notebook for the Kaggle CIFAR-10 competition. It loads archiv
 - Train with augmentation, Adam, early stopping, and learning-rate reduction. The current training call uses batch size 128 and a maximum of 5 epochs.
 - Export `submission.csv` with `id` and `label` columns.
 
-## Saved results
+## Accuracy
 
-The committed notebook outputs come from one 5-epoch Kaggle run without an accelerator. They predate the later class-mapping and partial-batch fixes, so treat them as historical, not as a measurement of the current code.
-
-| Item | Saved output |
-| --- | --- |
-| Training / validation / test images | 40,000 / 10,000 / 300,000 (32 × 32 × 3) |
-| Epoch 5 training accuracy / loss | 0.5323 / 2.1703 |
-| Epoch 5 validation accuracy / loss | 0.5529 / 2.0264 |
-
-The notebook also includes the accuracy and loss curves from that run under **Plotting Accuracy and Loss**.
+No accuracy is claimed. The outputs saved inside the notebook come from 1 run of an older version of the code, before 2 fixes, so they do not describe the current one. [What is proven](docs/what-is-proven.md) lists every claim and what still has no proof.
 
 ## Run on Kaggle
 
@@ -74,8 +76,6 @@ python -m unittest discover -s tests -v
 Training includes the final partial batch, including datasets smaller than the batch size. The tests execute the notebook's loading, submission, and training-setup functions with synthetic inputs and small model/image doubles. They do not need TensorFlow, OpenCV, or the competition dataset.
 
 The GitHub Actions workflow runs these same focused checks on Ubuntu and Windows with read-only repository access.
-
-The existing notebook outputs are historical. The tests verify label and row alignment, not a newly measured model accuracy.
 
 ## Copyright
 
